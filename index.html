@@ -285,6 +285,12 @@
     color: #ffffff;
   }
 
+  .header-icon-btn.danger-btn {
+    background: var(--danger-bg);
+    border-color: var(--kpi-red-border);
+    color: var(--danger);
+  }
+
   .header-icon-btn:active { transform: scale(0.94); }
 
   .theme-menu {
@@ -1324,6 +1330,13 @@
           <rect x="6" y="14" width="12" height="8"/>
         </svg>
       </button>
+
+      <!-- Icon-Only Reset All Button -->
+      <button type="button" class="header-icon-btn danger-btn" id="reset-all-btn" aria-label="Reset All Slips" title="Reset All Slips">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
+        </svg>
+      </button>
     </div>
   </div>
 </header>
@@ -1332,7 +1345,6 @@
   <!-- 4-Box Summary Dashboard (Also Acts as Clickable Filter) -->
   <section class="dashboard-grid" aria-label="Dashboard Summary">
     <button type="button" class="stat-card active-filter" data-filter="all" id="stat-all">
-      <span class="stat-tick" aria-hidden="true">✓</span>
       <span class="stat-label">Total</span>
       <div class="stat-value" id="kpi-total">0</div>
       <div class="stat-sub">All slips</div>
@@ -1353,7 +1365,6 @@
     </button>
 
     <button type="button" class="stat-card" data-filter="uploaded" id="stat-uploaded">
-      <span class="stat-tick" aria-hidden="true">✓</span>
       <span class="stat-label">Uploaded</span>
       <div class="stat-value" id="kpi-uploaded">0</div>
       <div class="stat-sub">Completed</div>
@@ -1511,6 +1522,25 @@
   </div>
 </div>
 
+<!-- Reset All Confirmation Modal -->
+<div class="modal-backdrop" id="reset-modal" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+  <div class="modal-sheet" style="max-width:360px;">
+    <div class="modal-header">
+      <h2 class="modal-title" id="reset-modal-title">Reset All Slips?</h2>
+      <button type="button" class="icon-btn" id="close-reset-modal" aria-label="Close">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:13px; color:var(--text-muted);">Are you sure you want to clear all saved slips and start fresh?</p>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="pill-btn pill-btn-outline" id="cancel-reset-modal">Cancel</button>
+      <button type="button" class="pill-btn" id="confirm-reset-btn" style="background:var(--danger); color:#fff;">Reset All</button>
+    </div>
+  </div>
+</div>
+
 <!-- Print-only DOM container -->
 <div id="print-only-area"></div>
 
@@ -1544,13 +1574,11 @@ const THEME_META_COLORS = {
 };
 
 const STORAGE_KEY = 'parchirx_cards_v4';
-const DATE_KEY = 'parchirx_active_date_v4';
 const THEME_KEY = 'parchirx_theme_v4';
 const VIEW_KEY = 'parchirx_view_v4';
 
 // === STATE ===
 let cards = [];
-let activeDateStr = '';
 let activeFilter = 'all';
 let cardSearchQuery = '';
 let viewMode = 'full'; // 'full' | 'code'
@@ -1562,17 +1590,8 @@ let draftMeds = [];
 let activeMedCat = 'All';
 let selectedMedObj = null;
 let pendingDeleteId = null;
-let midnightTimer = null;
 
-// === LOCAL DATE & MIDNIGHT AUTO-RESET ===
-function getTodayKey() {
-  const d = new Date();
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
-  return `${y}-${m}-${day}`;
-}
-
+// === PERSISTENT LOCAL STORAGE (NO AUTO-RESET AT MIDNIGHT) ===
 function formatDisplayDate() {
   return new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
 }
@@ -1586,28 +1605,16 @@ function extractMedCode(name) {
 
 function saveCards() {
   try {
-    localStorage.setItem(DATE_KEY, activeDateStr || getTodayKey());
     localStorage.setItem(STORAGE_KEY, JSON.stringify(cards));
   } catch (e) {}
 }
 
-function loadCardsWithDailyReset() {
-  const today = getTodayKey();
-  activeDateStr = today;
+function loadCards() {
   try {
-    const savedDate = localStorage.getItem(DATE_KEY);
-    if (savedDate && savedDate !== today) {
-      localStorage.setItem(DATE_KEY, today);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify([]));
-      return [];
-    }
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) {
-        localStorage.setItem(DATE_KEY, today);
-        return parsed;
-      }
+      if (Array.isArray(parsed)) return parsed;
     }
   } catch (e) {}
 
@@ -1640,22 +1647,9 @@ function loadCardsWithDailyReset() {
     }
   ];
   try {
-    localStorage.setItem(DATE_KEY, today);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(initial));
   } catch (e) {}
   return initial;
-}
-
-function checkMidnightReset() {
-  const today = getTodayKey();
-  if (activeDateStr && activeDateStr !== today) {
-    activeDateStr = today;
-    cards = [];
-    saveCards();
-    updateHeaderSubtitle();
-    renderCards();
-    showToast('New day started — all slips cleared automatically');
-  }
 }
 
 // === THEME & VIEW MODE ===
@@ -1733,26 +1727,15 @@ function renderDashboard() {
   document.getElementById('kpi-upload-pending').textContent = uploadPending;
   document.getElementById('kpi-uploaded').textContent = uploaded;
 
-  const boxTotal = document.getElementById('stat-all');
   const boxMed = document.getElementById('stat-med-pending');
   const boxUpPend = document.getElementById('stat-upload-pending');
-  const boxUploaded = document.getElementById('stat-uploaded');
 
-  // Total box: green + tick when all slips have meds & are uploaded
-  boxTotal.classList.toggle('kpi-done', total > 0 && medPending === 0 && uploadPending === 0);
-  boxTotal.classList.remove('kpi-pending');
-
-  // Med Left: 0 -> soft green + tick; > 0 -> soft red
+  // ONLY Med Left & Upload Left show green + tick at 0 pending, or soft red when pending
   boxMed.classList.toggle('kpi-done', medPending === 0);
   boxMed.classList.toggle('kpi-pending', medPending > 0);
 
-  // Upload Left: 0 -> soft green + tick; > 0 -> soft red
   boxUpPend.classList.toggle('kpi-done', uploadPending === 0);
   boxUpPend.classList.toggle('kpi-pending', uploadPending > 0);
-
-  // Uploaded: green + tick when > 0 (or all complete), red tint when 0 and slips exist
-  boxUploaded.classList.toggle('kpi-done', uploaded > 0);
-  boxUploaded.classList.toggle('kpi-pending', total > 0 && uploaded === 0);
 
   document.querySelectorAll('.stat-card').forEach(btn => {
     btn.classList.toggle('active-filter', btn.dataset.filter === activeFilter);
@@ -2089,6 +2072,7 @@ function saveCardFromModal() {
         cards[idx].gender = selectedGender;
       }
       cards[idx].medicines = draftMeds.map(m => ({ ...m }));
+      if (cards[idx].medicines.length === 0) cards[idx].uploaded = false;
     }
     showToast(medOnlyMode ? 'Medicines updated' : 'Card updated');
   } else {
@@ -2280,6 +2264,26 @@ function setupPWA() {
 function bindEvents() {
   document.getElementById('fab-add-btn').addEventListener('click', () => openCardModal(null, false));
   document.getElementById('print-all-btn').addEventListener('click', openPrintAllModal);
+  document.getElementById('reset-all-btn').addEventListener('click', () => {
+    if (cards.length === 0) {
+      showToast('Already empty — nothing to reset');
+      return;
+    }
+    document.getElementById('reset-modal').classList.add('open');
+  });
+  document.getElementById('close-reset-modal').addEventListener('click', () => document.getElementById('reset-modal').classList.remove('open'));
+  document.getElementById('cancel-reset-modal').addEventListener('click', () => document.getElementById('reset-modal').classList.remove('open'));
+  document.getElementById('confirm-reset-btn').addEventListener('click', () => {
+    cards = [];
+    activeFilter = 'all';
+    cardSearchQuery = '';
+    document.getElementById('card-search').value = '';
+    document.getElementById('clear-card-search').classList.remove('visible');
+    saveCards();
+    renderCards();
+    document.getElementById('reset-modal').classList.remove('open');
+    showToast('All slips cleared — ready for a fresh start');
+  });
 
   // Theme dropdown
   const themeBtn = document.getElementById('theme-trigger-btn');
@@ -2360,6 +2364,10 @@ function bindEvents() {
     } else if (action === 'toggle-upload') {
       const card = cards.find(c => c.id === id);
       if (card) {
+        if (!card.uploaded && (!card.medicines || card.medicines.length === 0)) {
+          showToast('Please add at least one medicine first!');
+          return;
+        }
         card.uploaded = !card.uploaded;
         saveCards();
         renderCards();
@@ -2492,15 +2500,12 @@ function bindEvents() {
   });
 
   // Close modals on backdrop click
-  ['card-modal', 'print-modal', 'delete-modal'].forEach(id => {
+  ['card-modal', 'print-modal', 'delete-modal', 'reset-modal'].forEach(id => {
     document.getElementById(id).addEventListener('click', (e) => {
       if (e.target.id === id) e.target.classList.remove('open');
     });
   });
 
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) checkMidnightReset();
-  });
   window.addEventListener('beforeunload', () => saveCards());
 }
 
@@ -2508,12 +2513,10 @@ function bindEvents() {
 document.addEventListener('DOMContentLoaded', () => {
   loadPreferences();
   updateHeaderSubtitle();
-  cards = loadCardsWithDailyReset();
+  cards = loadCards();
   bindEvents();
   setupPWA();
   renderCards();
-  if (midnightTimer) clearInterval(midnightTimer);
-  midnightTimer = setInterval(checkMidnightReset, 30000);
 });
 </script>
 </body>
