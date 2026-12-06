@@ -548,10 +548,10 @@
     .cards-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
 
-  /* Patient Slip Card — Soft Full Surface Tint */
+/* Patient Slip Card — Dark & Dashed Border */
   .parchi-card {
     background: var(--card-ready-bg);
-    border: 1px solid var(--card-ready-border);
+    border: 1.5px dashed var(--blue); /* गहरा नीला और डैश्ड बॉर्डर */
     border-radius: var(--radius-card);
     padding: 9px 10px;
     display: flex;
@@ -565,12 +565,12 @@
 
   .parchi-card.state-med-pending {
     background: var(--card-pending-bg);
-    border-color: var(--card-pending-border);
+    border-color: var(--amber); /* गहरा पीला/नारंगी बॉर्डर */
   }
 
   .parchi-card.state-uploaded {
     background: var(--card-uploaded-bg);
-    border-color: var(--card-uploaded-border);
+    border-color: var(--green); /* गहरा हरा बॉर्डर */
   }
 
   .card-head {
