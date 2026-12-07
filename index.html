@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="ParchiRx">
-<title>ParchiRx — Daily Prescription Manager</title>
+<title>ParchiRx 2.0</title>
 <link id="pwa-manifest" rel="manifest" href="">
 <style>
   *, *::before, *::after {
@@ -293,43 +293,197 @@
 
   .header-icon-btn:active { transform: scale(0.94); }
 
-  .theme-menu {
+  .settings-menu {
     position: absolute;
     top: 40px;
     right: 0;
     z-index: 55;
-    min-width: 152px;
+    width: 228px;
     background: var(--surface);
     border: 1px solid var(--border-strong);
-    border-radius: 14px;
-    padding: 5px;
-    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.18);
+    border-radius: 15px;
+    padding: 7px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.22);
     display: none;
     flex-direction: column;
-    gap: 2px;
+    gap: 3px;
   }
 
-  .theme-menu.open { display: flex; }
+  .settings-menu.open { display: flex; }
 
-  .theme-option {
+  .settings-section-label {
+    font-size: 9.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-soft);
+    padding: 3px 8px 2px;
+  }
+
+  .theme-swatches-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    padding: 7px 10px;
+    gap: 5px;
+    padding: 4px 8px 6px;
+  }
+
+  .theme-dot-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 800;
+    border: 2px solid transparent;
+    transition: transform 0.14s ease, box-shadow 0.14s ease;
+  }
+
+  .theme-dot-btn:active { transform: scale(0.92); }
+  .theme-dot-btn.active {
+    box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--primary);
+  }
+
+  .settings-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 3px 4px;
+  }
+
+  .settings-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 9px;
     border-radius: 10px;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--text);
     text-align: left;
     width: 100%;
+    transition: background 0.14s ease;
   }
 
-  .theme-option:hover { background: var(--surface-2); }
-  .theme-option.active { background: var(--primary-tint); color: var(--primary); }
+  .settings-item:hover { background: var(--surface-2); }
+  .settings-item svg { flex-shrink: 0; color: var(--primary); }
+  .settings-item.danger-item { color: var(--danger); }
+  .settings-item.danger-item svg { color: var(--danger); }
+  .settings-item.danger-item:hover { background: var(--danger-bg); }
 
-  .theme-opt-left { display: flex; align-items: center; gap: 8px; }
-  .theme-swatch { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; }
+  .settings-badge {
+    margin-left: auto;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: var(--radius-pill);
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+
+  /* Usage Summary & Add Medicine Modal Styles */
+  .summary-kpi-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .summary-kpi {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 7px 8px;
+    text-align: center;
+  }
+
+  .summary-kpi-val {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1.15;
+  }
+
+  .summary-kpi-lbl {
+    font-size: 9.5px;
+    font-weight: 700;
+    color: var(--text-soft);
+  }
+
+  .summary-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 52vh;
+    overflow-y: auto;
+  }
+
+  .summary-item {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 7px 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .summary-item-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .rank-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: var(--radius-pill);
+    background: var(--primary);
+    color: #ffffff;
+    font-size: 9.5px;
+    font-weight: 800;
+  }
+
+  .usage-bar-track {
+    width: 100%;
+    height: 5px;
+    border-radius: var(--radius-pill);
+    background: var(--border);
+    overflow: hidden;
+  }
+
+  .usage-bar-fill {
+    height: 100%;
+    border-radius: var(--radius-pill);
+    background: var(--primary);
+    transition: width 0.2s ease;
+  }
+
+  .code-preview-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--text-soft);
+    background: var(--surface-2);
+    border: 1px dashed var(--border-strong);
+    border-radius: 10px;
+    padding: 6px 9px;
+  }
+
+  .custom-med-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-height: 190px;
+    overflow-y: auto;
+  }
 
   .pill-btn {
     display: inline-flex;
@@ -1252,20 +1406,52 @@
   #print-only-area { display: none; }
 
   @media print {
-    @page { margin: 5mm; }
-    body { background: #ffffff !important; color: #000000 !important; }
+    @page {
+      margin: 5mm;
+      background: #ffffff;
+    }
+    html, body {
+      background: #ffffff !important;
+      background-color: #ffffff !important;
+      color: #000000 !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
     body > *:not(#print-only-area) { display: none !important; }
+    #print-only-area,
+    #print-only-area * {
+      background: #ffffff !important;
+      background-color: #ffffff !important;
+      box-shadow: none !important;
+      text-shadow: none !important;
+    }
     #print-only-area {
       display: block !important;
-      background: #ffffff;
-      color: #000000;
-      width: 100%;
+      color: #000000 !important;
+      width: 100% !important;
     }
-    #print-only-area .print-sheet { border: none; padding: 0; }
+    #print-only-area .print-sheet {
+      border: none !important;
+      padding: 0 !important;
+      background: #ffffff !important;
+      color: #000000 !important;
+    }
+    #print-only-area .print-table th,
+    #print-only-area .print-table td {
+      background: #ffffff !important;
+      color: #000000 !important;
+      border-color: #475569 !important;
+    }
+    #print-only-area .compact-slip {
+      background: #ffffff !important;
+      color: #000000 !important;
+      border-color: #64748b !important;
+    }
     #print-only-area .print-all-grid {
       display: grid !important;
       grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
       gap: 4px !important;
+      background: #ffffff !important;
     }
     #print-only-area .print-all-grid.cols-3 {
       grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
@@ -1291,53 +1477,59 @@
     </div>
 
     <div class="header-actions">
-      <!-- Single Theme Icon -->
-      <button type="button" class="header-icon-btn" id="theme-trigger-btn" aria-label="Change Theme" aria-haspopup="true" aria-expanded="false" title="Theme">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/>
-          <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/>
-          <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>
+      <!-- Single Settings Icon Button -->
+      <button type="button" class="header-icon-btn primary" id="settings-trigger-btn" aria-label="Settings Menu" aria-haspopup="true" aria-expanded="false" title="Settings">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
         </svg>
       </button>
 
-      <!-- Theme Picker Dropdown -->
-      <div class="theme-menu" id="theme-menu" role="menu">
-        <button type="button" class="theme-option active" data-theme-pick="teal" role="menuitem">
-          <span class="theme-opt-left"><span class="theme-swatch" style="background:#0f766e;"></span>Teal</span>
-          <span class="theme-check">✓</span>
+      <!-- Unified Settings Dropdown Menu -->
+      <div class="settings-menu" id="settings-menu" role="menu">
+        <div class="settings-section-label">Theme</div>
+        <div class="theme-swatches-row" role="group" aria-label="Theme Selection">
+          <button type="button" class="theme-dot-btn active" data-theme-pick="teal" style="background:#0f766e;" title="Teal" aria-label="Teal Theme">✓</button>
+          <button type="button" class="theme-dot-btn" data-theme-pick="ocean" style="background:#1d4ed8;" title="Ocean Blue" aria-label="Ocean Blue Theme"></button>
+          <button type="button" class="theme-dot-btn" data-theme-pick="indigo" style="background:#4f46e5;" title="Indigo" aria-label="Indigo Theme"></button>
+          <button type="button" class="theme-dot-btn" data-theme-pick="rose" style="background:#be123c;" title="Rose" aria-label="Rose Theme"></button>
+          <button type="button" class="theme-dot-btn" data-theme-pick="dark" style="background:#0f172a; border-color:#64748b;" title="Dark Mode" aria-label="Dark Mode Theme"></button>
+        </div>
+
+        <div class="settings-divider"></div>
+
+        <button type="button" class="settings-item" id="menu-usage-summary-btn" role="menuitem">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+          </svg>
+          <span>Medicine Summary</span>
+          <span class="settings-badge" id="menu-summary-badge">0</span>
         </button>
-        <button type="button" class="theme-option" data-theme-pick="ocean" role="menuitem">
-          <span class="theme-opt-left"><span class="theme-swatch" style="background:#1d4ed8;"></span>Ocean Blue</span>
-          <span class="theme-check"></span>
+
+        <button type="button" class="settings-item" id="menu-add-med-btn" role="menuitem">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>
+          </svg>
+          <span>Add New Medicine</span>
         </button>
-        <button type="button" class="theme-option" data-theme-pick="indigo" role="menuitem">
-          <span class="theme-opt-left"><span class="theme-swatch" style="background:#4f46e5;"></span>Indigo</span>
-          <span class="theme-check"></span>
+
+        <button type="button" class="settings-item" id="print-all-btn" role="menuitem">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <rect x="6" y="14" width="12" height="8"/>
+          </svg>
+          <span>Print All Slips</span>
         </button>
-        <button type="button" class="theme-option" data-theme-pick="rose" role="menuitem">
-          <span class="theme-opt-left"><span class="theme-swatch" style="background:#be123c;"></span>Rose</span>
-          <span class="theme-check"></span>
-        </button>
-        <button type="button" class="theme-option" data-theme-pick="dark" role="menuitem">
-          <span class="theme-opt-left"><span class="theme-swatch" style="background:#0f172a; border:1px solid #64748b;"></span>Dark Mode</span>
-          <span class="theme-check"></span>
+
+        <div class="settings-divider"></div>
+
+        <button type="button" class="settings-item danger-item" id="reset-all-btn" role="menuitem">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
+          </svg>
+          <span>Reset All Slips</span>
         </button>
       </div>
-
-      <!-- Icon-Only Print All Button -->
-      <button type="button" class="header-icon-btn primary" id="print-all-btn" aria-label="Print All Slips" title="Print All Slips">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
-          <rect x="6" y="14" width="12" height="8"/>
-        </svg>
-      </button>
-
-      <!-- Icon-Only Reset All Button -->
-      <button type="button" class="header-icon-btn danger-btn" id="reset-all-btn" aria-label="Reset All Slips" title="Reset All Slips">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
-        </svg>
-      </button>
     </div>
   </div>
 </header>
@@ -1533,11 +1725,101 @@
       </button>
     </div>
     <div class="modal-body">
-      <p style="font-size:13px; color:var(--text-muted);">Are you sure you want to clear all saved slips and start fresh?</p>
+      <p style="font-size:13px; color:var(--text-muted);">Are you sure you want to clear all saved slips and start fresh? Your <strong>Medicine Usage Summary</strong> and <strong>Added Medicines</strong> will stay safe.</p>
     </div>
     <div class="modal-footer">
       <button type="button" class="pill-btn pill-btn-outline" id="cancel-reset-modal">Cancel</button>
       <button type="button" class="pill-btn" id="confirm-reset-btn" style="background:var(--danger); color:#fff;">Reset All</button>
+    </div>
+  </div>
+</div>
+
+<!-- Persistent Medicine Usage Summary Modal -->
+<div class="modal-backdrop" id="usage-modal" role="dialog" aria-modal="true" aria-labelledby="usage-modal-title">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <h2 class="modal-title" id="usage-modal-title">Medicine Usage Summary</h2>
+      <button type="button" class="icon-btn" id="close-usage-modal" aria-label="Close">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="summary-kpi-row">
+        <div class="summary-kpi">
+          <div class="summary-kpi-val" id="sum-unique-meds">0</div>
+          <div class="summary-kpi-lbl">Unique Meds</div>
+        </div>
+        <div class="summary-kpi">
+          <div class="summary-kpi-val" id="sum-total-uses">0</div>
+          <div class="summary-kpi-lbl">Times Used</div>
+        </div>
+        <div class="summary-kpi">
+          <div class="summary-kpi-val" id="sum-total-qty">0</div>
+          <div class="summary-kpi-lbl">Total Qty</div>
+        </div>
+      </div>
+
+      <div class="toolbar" style="margin-top:2px;">
+        <div class="search-wrap" style="flex:1 1 140px;">
+          <span class="search-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </span>
+          <input type="text" id="usage-search-input" class="search-input" placeholder="Filter summary by med or code..." autocomplete="off">
+        </div>
+        <div class="view-toggle" id="usage-sort-bar" role="group" aria-label="Sort Summary">
+          <button type="button" class="view-btn active" data-sort="count">Most Used</button>
+          <button type="button" class="view-btn" data-sort="qty">Most Qty</button>
+        </div>
+      </div>
+
+      <div class="summary-list" id="usage-summary-list"></div>
+    </div>
+    <div class="modal-footer" style="justify-content:space-between;">
+      <span style="font-size:10.5px; color:var(--text-soft);">Counts saved permanently (safe on Reset)</span>
+      <button type="button" class="pill-btn pill-btn-primary" id="done-usage-modal">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add New Medicine Modal -->
+<div class="modal-backdrop" id="add-med-modal" role="dialog" aria-modal="true" aria-labelledby="add-med-modal-title">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <h2 class="modal-title" id="add-med-modal-title">Add New Medicine</h2>
+      <button type="button" class="icon-btn" id="close-add-med-modal" aria-label="Close">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label for="new-med-name">Medicine Name (Put Code inside [ ]) *</label>
+        <input type="text" id="new-med-name" class="input-ctrl" placeholder="e.g. Paracetamol 650mg Tab [NRD-999]" autocomplete="off">
+      </div>
+
+      <div class="code-preview-box" id="new-med-code-preview">
+        <span>Extracted Code:</span>
+        <span class="code-tag" id="new-med-code-pill">None</span>
+      </div>
+
+      <div class="field">
+        <label>Category</label>
+        <div class="cat-bar" id="new-med-cat-bar"></div>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end;">
+        <button type="button" class="pill-btn pill-btn-primary" id="save-new-med-btn">+ Save Medicine</button>
+      </div>
+
+      <div class="picker-section" id="custom-meds-section" style="margin-top:2px;">
+        <div class="picker-title">
+          <span>Your Added Medicines</span>
+          <span id="custom-meds-count" style="font-size:11px; color:var(--primary);">0</span>
+        </div>
+        <div class="custom-med-list" id="custom-meds-list"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="pill-btn pill-btn-outline" id="done-add-med-modal">Close</button>
     </div>
   </div>
 </div>
@@ -1577,9 +1859,13 @@ const THEME_META_COLORS = {
 const STORAGE_KEY = 'parchirx_cards_v4';
 const THEME_KEY = 'parchirx_theme_v4';
 const VIEW_KEY = 'parchirx_view_v4';
+const USAGE_STATS_KEY = 'parchirx_usage_stats_v1';
+const CUSTOM_MEDS_KEY = 'parchirx_custom_meds_v1';
 
 // === STATE ===
 let cards = [];
+let usageStats = {}; // Persistent across Reset All Slips
+let customMeds = []; // User-added medicines persisted across reloads & Reset
 let activeFilter = 'all';
 let cardSearchQuery = '';
 let viewMode = 'full'; // 'full' | 'code'
@@ -1591,6 +1877,8 @@ let draftMeds = [];
 let activeMedCat = 'All';
 let selectedMedObj = null;
 let pendingDeleteId = null;
+let usageSortBy = 'count'; // 'count' | 'qty'
+let newMedSelectedCat = 'Tablet';
 
 // === PERSISTENT LOCAL STORAGE (NO AUTO-RESET AT MIDNIGHT) ===
 function formatDisplayDate() {
@@ -1653,17 +1941,222 @@ function loadCards() {
   return initial;
 }
 
+// === PERSISTENT MEDICINE USAGE SUMMARY (SURVIVES RESET ALL) ===
+function loadUsageStats() {
+  try {
+    const raw = localStorage.getItem(USAGE_STATS_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+        return parsed;
+      }
+    }
+  } catch (e) {}
+  return {};
+}
+
+function saveUsageStats() {
+  try {
+    localStorage.setItem(USAGE_STATS_KEY, JSON.stringify(usageStats));
+  } catch (e) {}
+  updateMenuSummaryBadge();
+}
+
+function updateMenuSummaryBadge() {
+  const badge = document.getElementById('menu-summary-badge');
+  if (!badge) return;
+  const uniqueCount = Object.keys(usageStats).length;
+  badge.textContent = uniqueCount;
+}
+
+function adjustUsageStatsForMeds(meds, deltaSign) {
+  if (!Array.isArray(meds) || meds.length === 0) return;
+  meds.forEach(m => {
+    const name = String(m.name || '').trim();
+    if (!name) return;
+    const key = name.toLowerCase();
+    const qty = Math.max(1, parseInt(m.qty, 10) || 1);
+    const code = m.code || extractMedCode(name);
+
+    if (!usageStats[key]) {
+      if (deltaSign < 0) return;
+      usageStats[key] = {
+        name: name,
+        cat: m.cat || 'Other',
+        code: code,
+        count: 0,
+        qty: 0
+      };
+    }
+
+    usageStats[key].count = Math.max(0, (usageStats[key].count || 0) + deltaSign);
+    usageStats[key].qty = Math.max(0, (usageStats[key].qty || 0) + (deltaSign * qty));
+    if (code && !usageStats[key].code) usageStats[key].code = code;
+
+    if (usageStats[key].count <= 0) {
+      delete usageStats[key];
+    }
+  });
+  saveUsageStats();
+}
+
+function renderUsageSummaryModal() {
+  const q = (document.getElementById('usage-search-input').value || '').trim().toLowerCase();
+  const entries = Object.values(usageStats);
+
+  const uniqueMeds = entries.length;
+  const totalUses = entries.reduce((s, e) => s + (e.count || 0), 0);
+  const totalQty = entries.reduce((s, e) => s + (e.qty || 0), 0);
+
+  document.getElementById('sum-unique-meds').textContent = uniqueMeds.toLocaleString('en-US');
+  document.getElementById('sum-total-uses').textContent = totalUses.toLocaleString('en-US');
+  document.getElementById('sum-total-qty').textContent = totalQty.toLocaleString('en-US');
+
+  const filtered = entries.filter(e => {
+    if (!q) return true;
+    return (
+      (e.name || '').toLowerCase().includes(q) ||
+      (e.code || '').toLowerCase().includes(q) ||
+      (e.cat || '').toLowerCase().includes(q)
+    );
+  });
+
+  filtered.sort((a, b) => {
+    if (usageSortBy === 'qty') {
+      if ((b.qty || 0) !== (a.qty || 0)) return (b.qty || 0) - (a.qty || 0);
+      return (b.count || 0) - (a.count || 0);
+    }
+    if ((b.count || 0) !== (a.count || 0)) return (b.count || 0) - (a.count || 0);
+    return (b.qty || 0) - (a.qty || 0);
+  });
+
+  const listEl = document.getElementById('usage-summary-list');
+  if (filtered.length === 0) {
+    listEl.innerHTML = `
+      <div class="empty-state" style="padding:18px 12px;">
+        <div style="font-weight:700; color:var(--text);">${entries.length === 0 ? 'No uploaded medicine stats yet' : 'No matching medicine found'}</div>
+        <div style="font-size:11px;">Tick "Upload Done" on any slip to start tracking most used medicines.</div>
+      </div>`;
+    return;
+  }
+
+  const maxMetric = Math.max(1, ...filtered.map(e => usageSortBy === 'qty' ? (e.qty || 0) : (e.count || 0)));
+
+  listEl.innerHTML = filtered.map((item, idx) => {
+    const metricVal = usageSortBy === 'qty' ? (item.qty || 0) : (item.count || 0);
+    const pct = Math.max(6, Math.round((metricVal / maxMetric) * 100));
+    const code = item.code || extractMedCode(item.name);
+    return `
+      <div class="summary-item">
+        <div class="summary-item-top">
+          <span class="tag-group">
+            <span class="rank-pill">#${idx + 1}</span>
+            <span class="cat-tag">${escHtml(item.cat || 'Med')}</span>
+            ${code ? `<span class="code-tag">${escHtml(code)}</span>` : ''}
+          </span>
+          <span class="tag-group">
+            <span class="qty-badge">${escHtml(item.count)} ${item.count === 1 ? 'Slip' : 'Slips'}</span>
+            <span class="code-tag">Qty: ${escHtml(item.qty)}</span>
+          </span>
+        </div>
+        <div class="med-name">${escHtml(item.name)}</div>
+        <div class="usage-bar-track"><div class="usage-bar-fill" style="width:${pct}%;"></div></div>
+      </div>`;
+  }).join('');
+}
+
+// === CUSTOM MEDICINES (WITH [CODE] AUTO-EXTRACT) ===
+function loadCustomMeds() {
+  try {
+    const raw = localStorage.getItem(CUSTOM_MEDS_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        customMeds = parsed;
+        parsed.forEach(item => {
+          if (item && item.n && !MEDICINE_CATALOG.some(m => m.n.toLowerCase() === item.n.toLowerCase())) {
+            MEDICINE_CATALOG.unshift(item);
+          }
+        });
+      }
+    }
+  } catch (e) {}
+}
+
+function saveCustomMeds() {
+  try {
+    localStorage.setItem(CUSTOM_MEDS_KEY, JSON.stringify(customMeds));
+  } catch (e) {}
+}
+
+function renderNewMedCategories() {
+  const bar = document.getElementById('new-med-cat-bar');
+  if (!bar) return;
+  bar.innerHTML = CATEGORIES.filter(c => c.id !== 'All').map(cat => `
+    <button type="button" class="cat-chip ${newMedSelectedCat === cat.id ? 'active' : ''}" data-new-cat="${cat.id}">${cat.label}</button>
+  `).join('');
+}
+
+function updateNewMedCodePreview() {
+  const nameVal = (document.getElementById('new-med-name').value || '').trim();
+  const code = extractMedCode(nameVal);
+  const pill = document.getElementById('new-med-code-pill');
+  if (code) {
+    pill.textContent = code;
+    pill.style.background = 'var(--primary-soft)';
+    pill.style.color = 'var(--primary)';
+  } else {
+    pill.textContent = 'None — add [CODE] in name';
+    pill.style.background = 'var(--code-bg)';
+    pill.style.color = 'var(--code-text)';
+  }
+}
+
+function renderCustomMedsList() {
+  const countEl = document.getElementById('custom-meds-count');
+  const listEl = document.getElementById('custom-meds-list');
+  countEl.textContent = customMeds.length + ' Added';
+
+  if (customMeds.length === 0) {
+    listEl.innerHTML = `<div style="font-size:11px; color:var(--text-soft); text-align:center; padding:6px;">No custom medicines added yet.</div>`;
+    return;
+  }
+
+  listEl.innerHTML = customMeds.map((item, idx) => `
+    <div class="draft-med-item">
+      <div class="draft-med-top">
+        <span class="tag-group">
+          <span class="cat-tag">${escHtml(item.c || 'Other')}</span>
+          ${item.k ? `<span class="code-tag">${escHtml(item.k)}</span>` : ''}
+        </span>
+        <button type="button" class="icon-btn danger" data-remove-custom-med="${idx}" aria-label="Remove custom medicine">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="med-name">${escHtml(item.n)}</div>
+    </div>`).join('');
+}
+
+function openAddNewMedModal() {
+  document.getElementById('new-med-name').value = '';
+  newMedSelectedCat = 'Tablet';
+  renderNewMedCategories();
+  updateNewMedCodePreview();
+  renderCustomMedsList();
+  document.getElementById('add-med-modal').classList.add('open');
+  setTimeout(() => document.getElementById('new-med-name').focus(), 80);
+}
+
 // === THEME & VIEW MODE ===
 function applyTheme(themeName) {
   const valid = THEME_META_COLORS[themeName] ? themeName : 'teal';
   document.documentElement.setAttribute('data-theme', valid);
   const meta = document.getElementById('meta-theme-color');
   if (meta) meta.setAttribute('content', THEME_META_COLORS[valid]);
-  document.querySelectorAll('.theme-option').forEach(btn => {
+  document.querySelectorAll('.theme-dot-btn').forEach(btn => {
     const isAct = btn.dataset.themePick === valid;
     btn.classList.toggle('active', isAct);
-    const chk = btn.querySelector('.theme-check');
-    if (chk) chk.textContent = isAct ? '✓' : '';
+    btn.textContent = isAct ? '✓' : '';
   });
   try { localStorage.setItem(THEME_KEY, valid); } catch (e) {}
 }
@@ -2072,8 +2565,22 @@ function saveCardFromModal() {
         cards[idx].age = age;
         cards[idx].gender = selectedGender;
       }
+      const wasUploaded = Boolean(cards[idx].uploaded);
+      const prevCounted = Array.isArray(cards[idx].countedMeds)
+        ? cards[idx].countedMeds
+        : (wasUploaded ? (cards[idx].medicines || []) : []);
       cards[idx].medicines = draftMeds.map(m => ({ ...m }));
-      if (cards[idx].medicines.length === 0) cards[idx].uploaded = false;
+      if (cards[idx].medicines.length === 0) {
+        if (wasUploaded && prevCounted.length > 0) {
+          adjustUsageStatsForMeds(prevCounted, -1);
+        }
+        cards[idx].uploaded = false;
+        delete cards[idx].countedMeds;
+      } else if (wasUploaded) {
+        if (prevCounted.length > 0) adjustUsageStatsForMeds(prevCounted, -1);
+        adjustUsageStatsForMeds(cards[idx].medicines, 1);
+        cards[idx].countedMeds = cards[idx].medicines.map(m => ({ ...m }));
+      }
     }
     showToast(medOnlyMode ? 'Medicines updated' : 'Card updated');
   } else {
@@ -2264,14 +2771,62 @@ function setupPWA() {
 // === EVENT LISTENERS ===
 function bindEvents() {
   document.getElementById('fab-add-btn').addEventListener('click', () => openCardModal(null, false));
-  document.getElementById('print-all-btn').addEventListener('click', openPrintAllModal);
+
+  // Unified Settings Dropdown Menu
+  const settingsBtn = document.getElementById('settings-trigger-btn');
+  const settingsMenu = document.getElementById('settings-menu');
+  const closeSettingsMenu = () => {
+    settingsMenu.classList.remove('open');
+    settingsBtn.setAttribute('aria-expanded', 'false');
+  };
+
+  settingsBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = settingsMenu.classList.toggle('open');
+    settingsBtn.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  settingsMenu.addEventListener('click', (e) => {
+    const dot = e.target.closest('.theme-dot-btn');
+    if (dot) {
+      applyTheme(dot.dataset.themePick);
+      showToast('Theme updated');
+      return;
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!settingsMenu.contains(e.target) && !settingsBtn.contains(e.target)) {
+      closeSettingsMenu();
+    }
+  });
+
+  document.getElementById('menu-usage-summary-btn').addEventListener('click', () => {
+    closeSettingsMenu();
+    document.getElementById('usage-search-input').value = '';
+    renderUsageSummaryModal();
+    document.getElementById('usage-modal').classList.add('open');
+  });
+
+  document.getElementById('menu-add-med-btn').addEventListener('click', () => {
+    closeSettingsMenu();
+    openAddNewMedModal();
+  });
+
+  document.getElementById('print-all-btn').addEventListener('click', () => {
+    closeSettingsMenu();
+    openPrintAllModal();
+  });
+
   document.getElementById('reset-all-btn').addEventListener('click', () => {
+    closeSettingsMenu();
     if (cards.length === 0) {
       showToast('Already empty — nothing to reset');
       return;
     }
     document.getElementById('reset-modal').classList.add('open');
   });
+
   document.getElementById('close-reset-modal').addEventListener('click', () => document.getElementById('reset-modal').classList.remove('open'));
   document.getElementById('cancel-reset-modal').addEventListener('click', () => document.getElementById('reset-modal').classList.remove('open'));
   document.getElementById('confirm-reset-btn').addEventListener('click', () => {
@@ -2283,29 +2838,67 @@ function bindEvents() {
     saveCards();
     renderCards();
     document.getElementById('reset-modal').classList.remove('open');
-    showToast('All slips cleared — ready for a fresh start');
+    showToast('All slips cleared — Usage Summary preserved');
   });
 
-  // Theme dropdown
-  const themeBtn = document.getElementById('theme-trigger-btn');
-  const themeMenu = document.getElementById('theme-menu');
-  themeBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    const isOpen = themeMenu.classList.toggle('open');
-    themeBtn.setAttribute('aria-expanded', String(isOpen));
+  // Usage Summary Modal listeners
+  document.getElementById('close-usage-modal').addEventListener('click', () => document.getElementById('usage-modal').classList.remove('open'));
+  document.getElementById('done-usage-modal').addEventListener('click', () => document.getElementById('usage-modal').classList.remove('open'));
+  document.getElementById('usage-search-input').addEventListener('input', renderUsageSummaryModal);
+  document.getElementById('usage-sort-bar').addEventListener('click', (e) => {
+    const btn = e.target.closest('.view-btn');
+    if (!btn) return;
+    usageSortBy = btn.dataset.sort;
+    document.querySelectorAll('#usage-sort-bar .view-btn').forEach(b => b.classList.toggle('active', b.dataset.sort === usageSortBy));
+    renderUsageSummaryModal();
   });
-  themeMenu.addEventListener('click', (e) => {
-    const opt = e.target.closest('.theme-option');
-    if (!opt) return;
-    applyTheme(opt.dataset.themePick);
-    themeMenu.classList.remove('open');
-    themeBtn.setAttribute('aria-expanded', 'false');
+
+  // Add New Medicine Modal listeners
+  document.getElementById('close-add-med-modal').addEventListener('click', () => document.getElementById('add-med-modal').classList.remove('open'));
+  document.getElementById('done-add-med-modal').addEventListener('click', () => document.getElementById('add-med-modal').classList.remove('open'));
+  document.getElementById('new-med-name').addEventListener('input', updateNewMedCodePreview);
+  document.getElementById('new-med-cat-bar').addEventListener('click', (e) => {
+    const chip = e.target.closest('.cat-chip');
+    if (!chip) return;
+    newMedSelectedCat = chip.dataset.newCat;
+    renderNewMedCategories();
   });
-  document.addEventListener('click', (e) => {
-    if (!themeMenu.contains(e.target) && e.target !== themeBtn) {
-      themeMenu.classList.remove('open');
-      themeBtn.setAttribute('aria-expanded', 'false');
+  document.getElementById('save-new-med-btn').addEventListener('click', () => {
+    const rawName = (document.getElementById('new-med-name').value || '').trim();
+    if (!rawName) {
+      showToast('Please enter medicine name');
+      document.getElementById('new-med-name').focus();
+      return;
     }
+    const exists = MEDICINE_CATALOG.some(m => m.n.toLowerCase() === rawName.toLowerCase());
+    if (exists) {
+      showToast('This medicine already exists in catalog');
+      return;
+    }
+    const code = extractMedCode(rawName);
+    const newEntry = { n: rawName, c: newMedSelectedCat || 'Other', k: code };
+    MEDICINE_CATALOG.unshift(newEntry);
+    customMeds.unshift(newEntry);
+    saveCustomMeds();
+    updateHeaderSubtitle();
+    document.getElementById('new-med-name').value = '';
+    updateNewMedCodePreview();
+    renderCustomMedsList();
+    showToast(code ? `Medicine added (Code: ${code})` : 'Medicine added to catalog');
+  });
+  document.getElementById('custom-meds-list').addEventListener('click', (e) => {
+    const rm = e.target.closest('[data-remove-custom-med]');
+    if (!rm) return;
+    const idx = Number(rm.dataset.removeCustomMed);
+    const removed = customMeds[idx];
+    if (!removed) return;
+    customMeds.splice(idx, 1);
+    const catIdx = MEDICINE_CATALOG.findIndex(m => m.n === removed.n && m.c === removed.c && m.k === removed.k);
+    if (catIdx !== -1) MEDICINE_CATALOG.splice(catIdx, 1);
+    saveCustomMeds();
+    updateHeaderSubtitle();
+    renderCustomMedsList();
+    showToast('Custom medicine removed');
   });
 
   // 4 Dashboard Summary boxes act as click-to-filter
@@ -2369,10 +2962,19 @@ function bindEvents() {
           showToast('Please add at least one medicine first!');
           return;
         }
-        card.uploaded = !card.uploaded;
+        const nextUploaded = !card.uploaded;
+        card.uploaded = nextUploaded;
+        if (nextUploaded) {
+          adjustUsageStatsForMeds(card.medicines, 1);
+          card.countedMeds = card.medicines.map(m => ({ ...m }));
+        } else {
+          const toRevert = Array.isArray(card.countedMeds) ? card.countedMeds : card.medicines;
+          adjustUsageStatsForMeds(toRevert, -1);
+          delete card.countedMeds;
+        }
         saveCards();
         renderCards();
-        showToast(card.uploaded ? 'Marked as Uploaded' : 'Marked as Upload Pending');
+        showToast(card.uploaded ? 'Uploaded & counted in summary' : 'Marked as Upload Pending');
       }
     } else if (action === 'delete-card') {
       const card = cards.find(c => c.id === id);
@@ -2501,19 +3103,25 @@ function bindEvents() {
   });
 
   // Close modals on backdrop click
-  ['card-modal', 'print-modal', 'delete-modal', 'reset-modal'].forEach(id => {
+  ['card-modal', 'print-modal', 'delete-modal', 'reset-modal', 'usage-modal', 'add-med-modal'].forEach(id => {
     document.getElementById(id).addEventListener('click', (e) => {
       if (e.target.id === id) e.target.classList.remove('open');
     });
   });
 
-  window.addEventListener('beforeunload', () => saveCards());
+  window.addEventListener('beforeunload', () => {
+    saveCards();
+    saveUsageStats();
+  });
 }
 
 // === INIT ===
 document.addEventListener('DOMContentLoaded', () => {
+  loadCustomMeds();
+  usageStats = loadUsageStats();
   loadPreferences();
   updateHeaderSubtitle();
+  updateMenuSummaryBadge();
   cards = loadCards();
   bindEvents();
   setupPWA();
