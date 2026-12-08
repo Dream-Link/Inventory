@@ -1403,6 +1403,355 @@
     font-weight: 400;
   }
 
+  /* === CODE FINDER FEATURE === */
+  .code-finder-trigger {
+    height: 34px;
+    padding: 0 11px;
+    border-radius: var(--radius-pill);
+    background: var(--primary-soft);
+    border: 1.5px solid var(--primary);
+    color: var(--primary);
+    font-size: 11.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    transition: background 0.15s ease, transform 0.1s ease;
+  }
+
+  .code-finder-trigger:hover { background: var(--primary); color: #ffffff; }
+  .code-finder-trigger:active { transform: scale(0.95); }
+
+  .cf-search-input {
+    width: 100%;
+    height: 40px;
+    padding: 0 34px 0 34px;
+    border-radius: var(--radius-pill);
+    border: 2px solid var(--primary);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 13.5px;
+    font-weight: 600;
+    outline: none;
+  }
+
+  .cf-search-input:focus {
+    box-shadow: 0 0 0 3px var(--primary-soft);
+  }
+
+  .cf-count-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-soft);
+    padding: 0 2px;
+  }
+
+  .cf-spotlight {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+    color: #ffffff;
+    border-radius: 16px;
+    padding: 13px 14px;
+    display: none;
+    flex-direction: column;
+    gap: 7px;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.16);
+  }
+
+  .cf-spotlight.visible { display: flex; }
+
+  .cf-spot-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .cf-spot-code {
+    font-size: 34px;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    line-height: 1.05;
+    color: #ffffff;
+    word-break: break-word;
+  }
+
+  .cf-spot-name {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.32;
+    color: rgba(255, 255, 255, 0.96);
+    overflow-wrap: anywhere;
+  }
+
+  .cf-spot-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 9px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    font-size: 10.5px;
+    font-weight: 800;
+  }
+
+  .cf-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 32px;
+    padding: 0 13px;
+    border-radius: var(--radius-pill);
+    background: #ffffff;
+    color: var(--primary);
+    font-size: 11.5px;
+    font-weight: 800;
+    flex-shrink: 0;
+    transition: transform 0.12s ease;
+  }
+
+  .cf-copy-btn:active { transform: scale(0.94); }
+
+  .cf-results-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    max-height: 52vh;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+
+  .cf-card {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 11px;
+    border-radius: 14px;
+    background: var(--surface-2);
+    border: 1.5px solid var(--border-strong);
+    transition: border-color 0.14s ease, background 0.14s ease, transform 0.1s ease;
+  }
+
+  .cf-card:hover {
+    border-color: var(--primary);
+    background: var(--primary-tint);
+  }
+
+  .cf-card:active { transform: scale(0.99); }
+
+  .cf-card.cf-active {
+    border-color: var(--primary);
+    background: var(--primary-tint);
+    box-shadow: 0 0 0 2px var(--primary-soft);
+  }
+
+  .cf-card-info {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .cf-med-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .cf-code-box {
+    flex-shrink: 0;
+    min-width: 92px;
+    padding: 7px 11px;
+    border-radius: 12px;
+    background: var(--primary);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .cf-code-val {
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: 0.03em;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  .cf-code-hint {
+    font-size: 8.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.85;
+    margin-top: 2px;
+  }
+
+  mark.cf-hl {
+    background: var(--amber-bg);
+    color: var(--text);
+    border-radius: 3px;
+    padding: 0 2px;
+  }
+
+  /* === ULTRA-COMPACT CODE-VIEW 2-COL GRID & SMALL MOBILE OPTIMIZATION === */
+  .cards-grid.code-view-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  @media (min-width: 680px) {
+    .cards-grid.code-view-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+    }
+  }
+
+  @media (min-width: 1060px) {
+    .cards-grid.code-view-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1440px) {
+    .cards-grid.code-view-grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+
+  .cards-grid.code-view-grid .parchi-card {
+    padding: 6px 6px;
+    gap: 4px;
+    border-radius: 12px;
+  }
+
+  .cards-grid.code-view-grid .card-head {
+    gap: 4px;
+  }
+
+  .cards-grid.code-view-grid .patient-top-row {
+    gap: 3px;
+    margin-bottom: 1px;
+  }
+
+  .cards-grid.code-view-grid .num-badge {
+    padding: 1px 6px;
+    font-size: 10px;
+  }
+
+  .cards-grid.code-view-grid .status-pill {
+    padding: 1px 5px;
+    font-size: 8.5px;
+  }
+
+  .cards-grid.code-view-grid .patient-name {
+    font-size: 12px;
+    line-height: 1.18;
+  }
+
+  .cards-grid.code-view-grid .patient-age {
+    font-size: 9.5px;
+    margin-top: 0;
+  }
+
+  .cards-grid.code-view-grid .card-mini-actions {
+    gap: 3px;
+  }
+
+  .cards-grid.code-view-grid .icon-btn {
+    width: 22px;
+    height: 22px;
+  }
+
+  .cards-grid.code-view-grid .med-list {
+    gap: 3px;
+  }
+
+  .cards-grid.code-view-grid .med-empty {
+    font-size: 10px;
+    padding: 5px 4px;
+    border-radius: 8px;
+  }
+
+  .cards-grid.code-view-grid .med-row.compact-code-row {
+    padding: 3px 5px;
+    border-radius: 8px;
+    gap: 3px;
+  }
+
+  .cards-grid.code-view-grid .code-tag {
+    font-size: 10.5px;
+    font-weight: 900;
+    padding: 1px 6px;
+  }
+
+  .cards-grid.code-view-grid .cat-tag {
+    display: none;
+  }
+
+  .cards-grid.code-view-grid .qty-badge {
+    font-size: 9.5px;
+    padding: 1px 5px;
+  }
+
+  .cards-grid.code-view-grid .card-actions {
+    gap: 3px;
+    padding-top: 1px;
+  }
+
+  .cards-grid.code-view-grid .cap-btn {
+    height: 26px;
+    padding: 0 3px;
+    font-size: 9.5px;
+    gap: 2px;
+  }
+
+  .cards-grid.code-view-grid .cap-btn svg {
+    width: 10px;
+    height: 10px;
+  }
+
+  @media (max-width: 480px) {
+    .app-header { padding: 5px 8px; }
+    .brand { gap: 6px; }
+    .brand-icon { width: 28px; height: 28px; border-radius: 8px; }
+    .brand-title { font-size: 14.5px; }
+    .brand-sub { font-size: 9.5px; }
+    .code-finder-trigger { height: 30px; padding: 0 9px; font-size: 10.5px; gap: 4px; }
+    .header-icon-btn { width: 30px; height: 30px; }
+    .app-main { padding: 5px 7px 70px; gap: 5px; }
+    .dashboard-grid { gap: 4px; }
+    .stat-card { padding: 5px 6px; border-radius: 11px; }
+    .stat-label { font-size: 9px; }
+    .stat-value { font-size: 16px; }
+    .stat-sub { font-size: 8.5px; }
+    .toolbar { gap: 5px; }
+    .search-input { height: 31px; font-size: 11.5px; }
+    .view-btn { height: 25px; padding: 0 8px; font-size: 10.5px; }
+    .parchi-card { padding: 7px 8px; gap: 5px; border-radius: 13px; }
+    .patient-name { font-size: 13.5px; }
+    .cap-btn { height: 29px; font-size: 10.5px; padding: 0 5px; }
+    .fab { height: 40px; padding: 0 13px; font-size: 12px; right: 11px; bottom: 11px; }
+    .modal-body { padding: 8px 10px; gap: 6px; }
+    .modal-header { padding: 8px 11px; }
+    .modal-footer { padding: 7px 10px; }
+    .cf-code-box { min-width: 76px; padding: 6px 8px; }
+    .cf-code-val { font-size: 18px; }
+    .cf-spot-code { font-size: 28px; }
+  }
+
   #print-only-area { display: none; }
 
   @media print {
@@ -1477,6 +1826,15 @@
     </div>
 
     <div class="header-actions">
+      <!-- Quick Code Finder Button -->
+      <button type="button" class="code-finder-trigger" id="code-finder-btn" title="Quick Medicine Code Finder">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/>
+          <line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/>
+        </svg>
+        <span>Code Finder</span>
+      </button>
+
       <!-- Single Settings Icon Button -->
       <button type="button" class="header-icon-btn primary" id="settings-trigger-btn" aria-label="Settings Menu" aria-haspopup="true" aria-expanded="false" title="Settings">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
@@ -1631,7 +1989,7 @@
       </div>
 
       <!-- Medicine Autocomplete + All Category Chips Visible -->
-      <div class="picker-section">
+      <div class="picker-section" id="medicine-picker-section">
         <div class="picker-title">
           <span>Add Medicines (Multiple Allowed)</span>
           <span id="draft-med-count" style="font-size:11px; color:var(--primary);">0 Added</span>
@@ -1824,6 +2182,56 @@
   </div>
 </div>
 
+<!-- Code Finder Modal -->
+<div class="modal-backdrop" id="code-finder-modal" role="dialog" aria-modal="true" aria-labelledby="code-finder-title">
+  <div class="modal-sheet wide" style="max-width:680px;">
+    <div class="modal-header">
+      <h2 class="modal-title" id="code-finder-title">Code Finder — Quick Medicine Code Lookup</h2>
+      <button type="button" class="icon-btn" id="close-code-finder-modal" aria-label="Close">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="search-wrap" style="flex:none;">
+        <span class="search-icon" style="left:12px;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </span>
+        <input type="text" id="cf-search-input" class="cf-search-input" placeholder="Dawai ka naam ya code type karein (e.g. Paracetamol, Amox, NRD)..." autocomplete="off">
+        <button type="button" id="cf-clear-search" class="clear-search" style="right:8px;" aria-label="Clear search">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="cat-bar" id="cf-cat-bar"></div>
+
+      <div class="cf-spotlight" id="cf-spotlight">
+        <div class="cf-spot-top">
+          <div>
+            <div style="font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; opacity:0.85;">Medicine Code</div>
+            <div class="cf-spot-code" id="cf-spot-code">—</div>
+          </div>
+          <button type="button" class="cf-copy-btn" id="cf-spot-copy-btn">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>Copy Code</span>
+          </button>
+        </div>
+        <div class="cf-spot-name" id="cf-spot-name"></div>
+        <div><span class="cf-spot-badge" id="cf-spot-cat"></span></div>
+      </div>
+
+      <div class="cf-count-row">
+        <span id="cf-count-label">Showing medicines</span>
+        <span>Tap any card to highlight &amp; copy code</span>
+      </div>
+
+      <div class="cf-results-list" id="cf-results-list"></div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="pill-btn pill-btn-primary" id="done-code-finder-modal">Close</button>
+    </div>
+  </div>
+</div>
+
 <!-- Print-only DOM container -->
 <div id="print-only-area"></div>
 
@@ -1871,7 +2279,7 @@ let cardSearchQuery = '';
 let viewMode = 'full'; // 'full' | 'code'
 
 let editingCardId = null;
-let medOnlyMode = false;
+let cardModalMode = 'new'; // 'new' | 'patient' | 'medicine'
 let selectedGender = 'Male';
 let draftMeds = [];
 let activeMedCat = 'All';
@@ -1879,6 +2287,8 @@ let selectedMedObj = null;
 let pendingDeleteId = null;
 let usageSortBy = 'count'; // 'count' | 'qty'
 let newMedSelectedCat = 'Tablet';
+let cfActiveCat = 'All';
+let cfSelectedMed = null;
 
 // === PERSISTENT LOCAL STORAGE (NO AUTO-RESET AT MIDNIGHT) ===
 function formatDisplayDate() {
@@ -2147,6 +2557,154 @@ function openAddNewMedModal() {
   setTimeout(() => document.getElementById('new-med-name').focus(), 80);
 }
 
+// === CODE FINDER FEATURE ===
+function copyCodeText(code) {
+  if (!code || code === 'N/A') {
+    showToast('No code available for this medicine');
+    return;
+  }
+  const done = () => showToast('Code copied: ' + code);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(code).then(done).catch(() => {
+      fallbackCopyText(code);
+      done();
+    });
+  } else {
+    fallbackCopyText(code);
+    done();
+  }
+}
+
+function fallbackCopyText(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(ta);
+}
+
+function highlightMatch(text, tokens) {
+  let safe = escHtml(text);
+  if (!tokens || tokens.length === 0) return safe;
+  tokens.forEach(tok => {
+    if (!tok) return;
+    const escapedTok = tok.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const rx = new RegExp('(' + escapedTok + ')', 'gi');
+    safe = safe.replace(rx, '<mark class="cf-hl">$1</mark>');
+  });
+  return safe;
+}
+
+function renderCfCategories() {
+  const bar = document.getElementById('cf-cat-bar');
+  if (!bar) return;
+  bar.innerHTML = CATEGORIES.map(cat => `
+    <button type="button" class="cat-chip ${cfActiveCat === cat.id ? 'active' : ''}" data-cf-cat="${cat.id}">${cat.label}</button>
+  `).join('');
+}
+
+function renderCfSpotlight() {
+  const box = document.getElementById('cf-spotlight');
+  if (!box) return;
+  if (!cfSelectedMed) {
+    box.classList.remove('visible');
+    return;
+  }
+  const code = cfSelectedMed.k || extractMedCode(cfSelectedMed.n) || 'N/A';
+  document.getElementById('cf-spot-code').textContent = code;
+  document.getElementById('cf-spot-name').textContent = cfSelectedMed.n;
+  document.getElementById('cf-spot-cat').textContent = cfSelectedMed.c || 'Medicine';
+  box.classList.add('visible');
+}
+
+function renderCodeFinderResults() {
+  const input = document.getElementById('cf-search-input');
+  const q = (input.value || '').trim().toLowerCase();
+  const clearBtn = document.getElementById('cf-clear-search');
+  clearBtn.classList.toggle('visible', q.length > 0);
+
+  const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+  const matches = [];
+
+  for (let i = 0; i < MEDICINE_CATALOG.length; i++) {
+    const item = MEDICINE_CATALOG[i];
+    if (cfActiveCat !== 'All' && item.c !== cfActiveCat) continue;
+    if (tokens.length > 0) {
+      const hay = (item.n + ' ' + item.c + ' ' + (item.k || '')).toLowerCase();
+      let ok = true;
+      for (let t = 0; t < tokens.length; t++) {
+        if (!hay.includes(tokens[t])) { ok = false; break; }
+      }
+      if (!ok) continue;
+    }
+    matches.push(item);
+  }
+
+  // Prioritize exact code match or starts-with medicine name match
+  if (q) {
+    matches.sort((a, b) => {
+      const ak = (a.k || '').toLowerCase();
+      const bk = (b.k || '').toLowerCase();
+      const an = a.n.toLowerCase();
+      const bn = b.n.toLowerCase();
+      const aScore = (ak === q ? 4 : 0) + (an.startsWith(q) ? 3 : 0) + (ak.startsWith(q) ? 2 : 0);
+      const bScore = (bk === q ? 4 : 0) + (bn.startsWith(q) ? 3 : 0) + (bk.startsWith(q) ? 2 : 0);
+      return bScore - aScore;
+    });
+  }
+
+  const shown = matches.slice(0, 80);
+  const countEl = document.getElementById('cf-count-label');
+  countEl.textContent = q || cfActiveCat !== 'All'
+    ? `Found ${matches.length} ${matches.length === 1 ? 'medicine' : 'medicines'}${matches.length > 80 ? ' (showing top 80)' : ''}`
+    : `All ${MEDICINE_CATALOG.length.toLocaleString('en-US')} medicines ready (showing top 80)`;
+
+  const listEl = document.getElementById('cf-results-list');
+  listEl._matches = shown;
+
+  if (shown.length === 0) {
+    listEl.innerHTML = `
+      <div class="empty-state" style="padding:20px 12px;">
+        <div style="font-weight:700; color:var(--text);">Koi dawai nahi mili</div>
+        <div style="font-size:11.5px;">Spelling check karein ya "All" category select karein.</div>
+      </div>`;
+    return;
+  }
+
+  listEl.innerHTML = shown.map((item, idx) => {
+    const code = item.k || extractMedCode(item.n) || 'N/A';
+    const isSelected = cfSelectedMed && cfSelectedMed.n === item.n;
+    return `
+      <button type="button" class="cf-card ${isSelected ? 'cf-active' : ''}" data-cf-idx="${idx}">
+        <div class="cf-card-info">
+          <div class="tag-group">
+            <span class="cat-tag">${escHtml(item.c || 'Med')}</span>
+          </div>
+          <div class="cf-med-title">${highlightMatch(item.n, tokens)}</div>
+        </div>
+        <div class="cf-code-box">
+          <div class="cf-code-val">${highlightMatch(code, tokens)}</div>
+          <div class="cf-code-hint">CODE</div>
+        </div>
+      </button>`;
+  }).join('');
+}
+
+function openCodeFinderModal() {
+  cfActiveCat = 'All';
+  cfSelectedMed = null;
+  document.getElementById('cf-search-input').value = '';
+  document.getElementById('cf-clear-search').classList.remove('visible');
+  renderCfCategories();
+  renderCfSpotlight();
+  renderCodeFinderResults();
+  document.getElementById('code-finder-modal').classList.add('open');
+  setTimeout(() => document.getElementById('cf-search-input').focus(), 80);
+}
+
 // === THEME & VIEW MODE ===
 function applyTheme(themeName) {
   const valid = THEME_META_COLORS[themeName] ? themeName : 'teal';
@@ -2260,6 +2818,7 @@ function getFilteredCards() {
 function renderCards() {
   renderDashboard();
   const container = document.getElementById('cards-container');
+  container.classList.toggle('code-view-grid', viewMode === 'code');
   const list = getFilteredCards();
 
   if (list.length === 0) {
@@ -2304,7 +2863,7 @@ function renderCards() {
               <span class="cat-tag">${escHtml(m.cat || 'Med')}</span>
               <span class="code-tag">${escHtml(code || m.name.slice(0, 22))}</span>
             </span>
-            <span class="qty-badge">Qty: ${escHtml(m.qty)}</span>
+            <span class="qty-badge">x${escHtml(m.qty)}</span>
           </div>`;
       }).join('')}</div>`;
     } else {
@@ -2358,7 +2917,7 @@ function renderCards() {
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 5v14"/><path d="M5 12h14"/>
             </svg>
-            <span>${hasMed ? 'Edit Med' : 'Add Med'}</span>
+            <span>${viewMode === 'code' ? 'Med' : (hasMed ? 'Edit Med' : 'Add Med')}</span>
           </button>
 
           <button type="button" class="cap-btn cap-btn-print" data-action="print" data-id="${escHtml(card.id)}">
@@ -2373,7 +2932,7 @@ function renderCards() {
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="20 6 9 17 4 12"/>
             </svg>
-            <span>${card.uploaded ? 'Uploaded' : 'Upload Done'}</span>
+            <span>${viewMode === 'code' ? (card.uploaded ? 'Done' : 'Upload') : (card.uploaded ? 'Uploaded' : 'Upload Done')}</span>
           </button>
         </div>
       </article>`;
@@ -2490,14 +3049,16 @@ function renderDraftMeds() {
 }
 
 // === MODAL OPEN / CLOSE ===
-function openCardModal(cardId, onlyMedicine) {
+function openCardModal(cardId, mode) {
   editingCardId = cardId || null;
-  medOnlyMode = Boolean(onlyMedicine);
+  cardModalMode = mode || (editingCardId ? 'patient' : 'new');
   activeMedCat = 'All';
   selectedMedObj = null;
 
   const titleEl = document.getElementById('card-modal-title');
   const patientSec = document.getElementById('patient-fields-section');
+  const medSec = document.getElementById('medicine-picker-section');
+  const saveBtn = document.getElementById('save-card-btn');
   const inpNum = document.getElementById('inp-number');
   const inpName = document.getElementById('inp-name');
   const inpAge = document.getElementById('inp-age');
@@ -2510,10 +3071,18 @@ function openCardModal(cardId, onlyMedicine) {
     inpAge.value = card.age || '';
     selectedGender = card.gender || 'Male';
     draftMeds = (card.medicines || []).map(m => ({ ...m }));
-    titleEl.textContent = medOnlyMode
-      ? `Medicines — ${card.name} (${card.number})`
-      : `Edit Card — ${card.number}`;
-    patientSec.style.display = medOnlyMode ? 'none' : 'block';
+
+    if (cardModalMode === 'medicine') {
+      titleEl.textContent = `Medicines — ${card.name} (${card.number})`;
+      patientSec.style.display = 'none';
+      medSec.style.display = 'flex';
+      saveBtn.textContent = 'Save Medicines';
+    } else {
+      titleEl.textContent = `Edit Patient — ${card.number}`;
+      patientSec.style.display = 'block';
+      medSec.style.display = 'none';
+      saveBtn.textContent = 'Save Patient';
+    }
   } else {
     inpNum.value = '';
     inpName.value = '';
@@ -2522,6 +3091,8 @@ function openCardModal(cardId, onlyMedicine) {
     draftMeds = [];
     titleEl.textContent = 'New Patient Card';
     patientSec.style.display = 'block';
+    medSec.style.display = 'flex';
+    saveBtn.textContent = 'Save Card';
   }
 
   syncGenderButtons();
@@ -2530,11 +3101,13 @@ function openCardModal(cardId, onlyMedicine) {
   document.getElementById('med-suggest-list').classList.remove('open');
   document.getElementById('qty-adder-box').style.display = 'none';
 
-  renderMedCategories();
-  renderDraftMeds();
+  if (cardModalMode !== 'patient') {
+    renderMedCategories();
+    renderDraftMeds();
+  }
   document.getElementById('card-modal').classList.add('open');
 
-  if (medOnlyMode) {
+  if (cardModalMode === 'medicine') {
     setTimeout(() => document.getElementById('med-search-input').focus(), 80);
   } else {
     setTimeout(() => inpNum.focus(), 80);
@@ -2550,7 +3123,7 @@ function saveCardFromModal() {
   const name = document.getElementById('inp-name').value.trim();
   const age = document.getElementById('inp-age').value.trim();
 
-  if (!medOnlyMode) {
+  if (cardModalMode !== 'medicine') {
     if (!num) { showToast('Please enter a number'); document.getElementById('inp-number').focus(); return; }
     if (!name) { showToast('Please enter patient name'); document.getElementById('inp-name').focus(); return; }
     if (!age) { showToast('Please enter patient age'); document.getElementById('inp-age').focus(); return; }
@@ -2559,30 +3132,32 @@ function saveCardFromModal() {
   if (editingCardId) {
     const idx = cards.findIndex(c => c.id === editingCardId);
     if (idx !== -1) {
-      if (!medOnlyMode) {
+      if (cardModalMode === 'patient') {
         cards[idx].number = num;
         cards[idx].name = name;
         cards[idx].age = age;
         cards[idx].gender = selectedGender;
-      }
-      const wasUploaded = Boolean(cards[idx].uploaded);
-      const prevCounted = Array.isArray(cards[idx].countedMeds)
-        ? cards[idx].countedMeds
-        : (wasUploaded ? (cards[idx].medicines || []) : []);
-      cards[idx].medicines = draftMeds.map(m => ({ ...m }));
-      if (cards[idx].medicines.length === 0) {
-        if (wasUploaded && prevCounted.length > 0) {
-          adjustUsageStatsForMeds(prevCounted, -1);
+        showToast('Patient details updated');
+      } else {
+        const wasUploaded = Boolean(cards[idx].uploaded);
+        const prevCounted = Array.isArray(cards[idx].countedMeds)
+          ? cards[idx].countedMeds
+          : (wasUploaded ? (cards[idx].medicines || []) : []);
+        cards[idx].medicines = draftMeds.map(m => ({ ...m }));
+        if (cards[idx].medicines.length === 0) {
+          if (wasUploaded && prevCounted.length > 0) {
+            adjustUsageStatsForMeds(prevCounted, -1);
+          }
+          cards[idx].uploaded = false;
+          delete cards[idx].countedMeds;
+        } else if (wasUploaded) {
+          if (prevCounted.length > 0) adjustUsageStatsForMeds(prevCounted, -1);
+          adjustUsageStatsForMeds(cards[idx].medicines, 1);
+          cards[idx].countedMeds = cards[idx].medicines.map(m => ({ ...m }));
         }
-        cards[idx].uploaded = false;
-        delete cards[idx].countedMeds;
-      } else if (wasUploaded) {
-        if (prevCounted.length > 0) adjustUsageStatsForMeds(prevCounted, -1);
-        adjustUsageStatsForMeds(cards[idx].medicines, 1);
-        cards[idx].countedMeds = cards[idx].medicines.map(m => ({ ...m }));
+        showToast('Medicines updated');
       }
     }
-    showToast(medOnlyMode ? 'Medicines updated' : 'Card updated');
   } else {
     cards.unshift({
       id: 'c-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
@@ -2770,7 +3345,7 @@ function setupPWA() {
 
 // === EVENT LISTENERS ===
 function bindEvents() {
-  document.getElementById('fab-add-btn').addEventListener('click', () => openCardModal(null, false));
+  document.getElementById('fab-add-btn').addEventListener('click', () => openCardModal(null, 'new'));
 
   // Unified Settings Dropdown Menu
   const settingsBtn = document.getElementById('settings-trigger-btn');
@@ -2950,9 +3525,9 @@ function bindEvents() {
     const id = btn.dataset.id;
 
     if (action === 'edit-med') {
-      openCardModal(id, true);
+      openCardModal(id, 'medicine');
     } else if (action === 'edit-card') {
-      openCardModal(id, false);
+      openCardModal(id, 'patient');
     } else if (action === 'print') {
       openSinglePrintModal(id);
     } else if (action === 'toggle-upload') {
@@ -3102,8 +3677,48 @@ function bindEvents() {
     document.getElementById('delete-modal').classList.remove('open');
   });
 
+  // Code Finder modal listeners
+  document.getElementById('code-finder-btn').addEventListener('click', () => {
+    closeSettingsMenu();
+    openCodeFinderModal();
+  });
+  document.getElementById('close-code-finder-modal').addEventListener('click', () => document.getElementById('code-finder-modal').classList.remove('open'));
+  document.getElementById('done-code-finder-modal').addEventListener('click', () => document.getElementById('code-finder-modal').classList.remove('open'));
+  document.getElementById('cf-search-input').addEventListener('input', renderCodeFinderResults);
+  document.getElementById('cf-clear-search').addEventListener('click', () => {
+    const inp = document.getElementById('cf-search-input');
+    inp.value = '';
+    renderCodeFinderResults();
+    inp.focus();
+  });
+  document.getElementById('cf-cat-bar').addEventListener('click', (e) => {
+    const chip = e.target.closest('.cat-chip');
+    if (!chip) return;
+    cfActiveCat = chip.dataset.cfCat;
+    renderCfCategories();
+    renderCodeFinderResults();
+  });
+  document.getElementById('cf-results-list').addEventListener('click', (e) => {
+    const card = e.target.closest('.cf-card');
+    if (!card) return;
+    const listEl = document.getElementById('cf-results-list');
+    const idx = Number(card.dataset.cfIdx);
+    if (listEl._matches && listEl._matches[idx]) {
+      cfSelectedMed = listEl._matches[idx];
+      renderCfSpotlight();
+      renderCodeFinderResults();
+      const code = cfSelectedMed.k || extractMedCode(cfSelectedMed.n);
+      copyCodeText(code);
+    }
+  });
+  document.getElementById('cf-spot-copy-btn').addEventListener('click', () => {
+    if (!cfSelectedMed) return;
+    const code = cfSelectedMed.k || extractMedCode(cfSelectedMed.n);
+    copyCodeText(code);
+  });
+
   // Close modals on backdrop click
-  ['card-modal', 'print-modal', 'delete-modal', 'reset-modal', 'usage-modal', 'add-med-modal'].forEach(id => {
+  ['card-modal', 'print-modal', 'delete-modal', 'reset-modal', 'usage-modal', 'add-med-modal', 'code-finder-modal'].forEach(id => {
     document.getElementById(id).addEventListener('click', (e) => {
       if (e.target.id === id) e.target.classList.remove('open');
     });
